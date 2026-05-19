@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && validateCSRFToken($_POST['csrf_toke
             $nameStmt = $pdo->prepare("SELECT full_name FROM users WHERE id = ?");
             $nameStmt->execute([$userId]);
             $userName = $nameStmt->fetchColumn();
-            createNotification($pdo, $senderId, $userId, 'interest_accepted', 'Interest Accepted!', "$userName accepted your interest request.", "chat.php");
+            createNotification($pdo, $senderId, $userId, 'interest_accepted', 'Interest Accepted!', "$userName accepted your interest request.", "messages.php");
         }
         header('Location: dashboard.php');
         exit();
@@ -180,7 +180,7 @@ $notifications = $notifStmt->fetchAll();
                 </a>
             </div>
             <div class="col-6 col-md-3">
-                <a href="chat.php" class="d-block text-center p-3 rounded" style="background:#e3f2fd;border-radius:14px !important;text-decoration:none;color:var(--dark);transition:all 0.2s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+                <a href="messages.php" class="d-block text-center p-3 rounded" style="background:#e3f2fd;border-radius:14px !important;text-decoration:none;color:var(--dark);transition:all 0.2s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
                     <i class="fas fa-comments d-block mb-2" style="font-size:1.5rem;color:#2196f3"></i>
                     <strong style="font-size:0.85rem">Messages</strong>
                 </a>

@@ -55,7 +55,7 @@ $blocked = !$isOwn ? isBlocked($pdo, $user['id'], $profileId) : false;
                 <?php elseif ($interest['status']==='pending'): ?>
                 <button class="btn btn-outline-pink" disabled><i class="fas fa-clock me-2"></i>Interest Pending</button>
                 <?php elseif ($interest['status']==='accepted'): ?>
-                <a href="chat.php?user=<?php echo $profileId; ?>" class="btn btn-pink"><i class="fas fa-comment me-2"></i>Chat Now</a>
+                <a href="messages.php?user=<?php echo $profileId; ?>" class="btn btn-pink"><i class="fas fa-comment me-2"></i>Chat Now</a>
                 <?php endif; ?>
                 <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#reportModal"><i class="fas fa-flag me-1"></i>Report</button>
             </div>

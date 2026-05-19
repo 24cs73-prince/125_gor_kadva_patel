@@ -70,7 +70,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
                         <a class="nav-link <?php echo $currentPage === 'dashboard' ? 'active' : ''; ?>" href="<?php echo SITE_URL; ?>/dashboard.php">Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $currentPage === 'chat' ? 'active' : ''; ?>" href="<?php echo SITE_URL; ?>/chat.php">Chat</a>
+                        <a class="nav-link <?php echo $currentPage === 'messages' ? 'active' : ''; ?>" href="<?php echo SITE_URL; ?>/messages.php">Chat</a>
                     </li>
                     <li class="nav-item ms-2">
                         <div class="notif-bell">
@@ -107,22 +107,40 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
                         </ul>
                     </li>
                    <?php else: ?>
-
-<li class="nav-item ms-1">
-    <a class="btn btn-outline-pink btn-sm" href="<?php echo SITE_URL; ?>/login.php">
-        <i class="fas fa-sign-in-alt me-1"></i>
-        Login
-    </a>
-</li>
-
-<li class="nav-item ms-1">
-    <a class="btn btn-pink btn-sm" href="<?php echo SITE_URL; ?>/register.php">
-        <i class="fas fa-user-plus me-1"></i>
-        Register Free
-    </a>
-</li>
-
-<?php endif; ?>
+                       <?php if (isAdminLoggedIn()): ?>
+                           <li class="nav-item ms-1">
+                               <a class="btn btn-outline-gold btn-sm" href="<?php echo SITE_URL; ?>/admin/dashboard.php">
+                                   <i class="fas fa-shield-halved me-1"></i>
+                                   Admin Dashboard
+                               </a>
+                           </li>
+                           <li class="nav-item ms-1">
+                               <a class="btn btn-danger btn-sm" style="border-radius:50px;padding:9px 28px;font-weight:600" href="<?php echo SITE_URL; ?>/admin/logout.php">
+                                   <i class="fas fa-sign-out-alt me-1"></i>
+                                   Logout
+                               </a>
+                           </li>
+                       <?php else: ?>
+                           <li class="nav-item ms-1">
+                               <a class="btn btn-outline-pink btn-sm" href="<?php echo SITE_URL; ?>/login.php">
+                                   <i class="fas fa-sign-in-alt me-1"></i>
+                                   Login
+                               </a>
+                           </li>
+                           <li class="nav-item ms-1">
+                               <a class="btn btn-pink btn-sm" href="<?php echo SITE_URL; ?>/register.php">
+                                   <i class="fas fa-user-plus me-1"></i>
+                                   Register Free
+                               </a>
+                           </li>
+                           <li class="nav-item ms-1">
+                               <a class="btn btn-outline-gold btn-sm" href="<?php echo SITE_URL; ?>/admin/">
+                                   <i class="fas fa-shield-halved me-1"></i>
+                                   Admin
+                               </a>
+                           </li>
+                       <?php endif; ?>
+                   <?php endif; ?>
                 </ul>
             </div>
         </div>

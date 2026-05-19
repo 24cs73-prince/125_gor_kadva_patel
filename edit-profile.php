@@ -1,9 +1,10 @@
 <?php
-$pageTitle = 'Edit Profile';
-require_once 'includes/header.php';
+require_once 'includes/auth.php';
 requireLogin();
-$user = getCurrentUser($pdo);
+
+$pageTitle = 'Edit Profile';
 $errors = [];
+$user = getCurrentUser($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && validateCSRFToken($_POST['csrf_token'] ?? '')) {
     $fields = ['full_name','village','city','state','education','occupation','annual_income','marital_status','height','weight','complexion','religion','sub_caste','gotra','manglik','family_type','father_name','father_occupation','mother_name','mother_occupation','siblings','hobbies','bio','partner_preferences'];
@@ -56,6 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['delete_photo']) && isse
     }
     header('Location: edit-profile.php'); exit();
 }
+
+require_once 'includes/header.php';
 ?>
 
 <section class="py-5" style="background:var(--cream)">

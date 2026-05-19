@@ -12,5 +12,5 @@ $check->execute([$userId,$receiverId,$receiverId,$userId]);
 if (!$check->fetch()) { echo json_encode(['success'=>false,'error'=>'You can only chat with accepted matches']); exit; }
 $stmt = $pdo->prepare("INSERT INTO messages (sender_id, receiver_id, message) VALUES (?,?,?)");
 $stmt->execute([$userId, $receiverId, $message]);
-createNotification($pdo, $receiverId, $userId, 'new_message', $_SESSION['user_name'].' sent you a message', $message, 'chat.php?user='.$userId);
+createNotification($pdo, $receiverId, $userId, 'new_message', $_SESSION['user_name'].' sent you a message', $message, 'messages.php?user='.$userId);
 echo json_encode(['success'=>true,'id'=>$pdo->lastInsertId()]);

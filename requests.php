@@ -46,7 +46,7 @@ $accStmt->execute([$user['id'], $user['id'], $user['id']]); $acceptedReqs = $acc
                 <button class="btn btn-outline-secondary btn-sm" onclick="respondInterest(<?php echo $r['id']; ?>,'rejected')"><i class="fas fa-times me-1"></i>Reject</button>
                 <?php elseif ($r['status'] === 'accepted'): ?>
                 <span class="badge bg-success">Accepted</span>
-                <a href="chat.php?user=<?php echo $tab==='accepted'?$r['uid']:$r['sender_id']; ?>" class="btn btn-pink btn-sm ms-1"><i class="fas fa-comment me-1"></i>Chat</a>
+                <a href="messages.php?user=<?php echo $tab==='accepted'?$r['uid']:$r['sender_id']; ?>" class="btn btn-pink btn-sm ms-1"><i class="fas fa-comment me-1"></i>Chat</a>
                 <?php elseif ($r['status'] === 'pending'): ?>
                 <span class="badge" style="background:var(--pink-bg);color:var(--pink)">Pending</span>
                 <?php elseif ($r['status'] === 'rejected'): ?>

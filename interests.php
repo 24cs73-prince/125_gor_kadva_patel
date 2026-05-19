@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && validateCSRFToken($_POST['csrf_toke
             $senderId = $interest->fetchColumn();
             $userName = $pdo->prepare("SELECT full_name FROM users WHERE id = ?");
             $userName->execute([$userId]);
-            createNotification($pdo, $senderId, $userId, 'interest_accepted', 'Interest Accepted!', $userName->fetchColumn() . ' accepted your interest request.', 'chat.php');
+            createNotification($pdo, $senderId, $userId, 'interest_accepted', 'Interest Accepted!', $userName->fetchColumn() . ' accepted your interest request.', 'messages.php');
         }
         header('Location: interests.php');
         exit();
@@ -157,7 +157,7 @@ $acceptedList = $accStmt->fetchAll();
                     </div>
                     <div class="d-flex gap-2">
                         <a href="profile.php?id=<?php echo $a['other_id']; ?>" class="btn btn-outline-pink btn-sm"><i class="fas fa-eye"></i></a>
-                        <a href="chat.php?user=<?php echo $a['other_id']; ?>" class="btn btn-pink btn-sm"><i class="fas fa-comment me-1"></i>Chat</a>
+                        <a href="messages.php?user=<?php echo $a['other_id']; ?>" class="btn btn-pink btn-sm"><i class="fas fa-comment me-1"></i>Chat</a>
                     </div>
                 </div>
             </div>

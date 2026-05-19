@@ -126,6 +126,9 @@ function uploadFile($file, $destination, $prefix = '') {
  * Compress image
  */
 function compressImage($source, $destination, $quality = 80) {
+    if (!extension_loaded('gd')) {
+        return false; // Gracefully bypass compression if GD library is not enabled
+    }
     $info = getimagesize($source);
     if ($info === false) return false;
     

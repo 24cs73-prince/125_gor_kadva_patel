@@ -19,6 +19,8 @@ a:hover{color:var(--rose)}
 .btn-pink:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(231,84,128,0.4);color:#fff}
 .btn-outline-pink{border:2px solid var(--pink);color:var(--pink);border-radius:50px;padding:9px 28px;font-weight:600;background:transparent;transition:var(--transition)}
 .btn-outline-pink:hover{background:var(--pink);color:#fff;transform:translateY(-2px)}
+.btn-outline-gold{border:2px solid var(--gold);color:var(--gold);border-radius:50px;padding:9px 28px;font-weight:600;background:transparent;transition:var(--transition)}
+.btn-outline-gold:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
 .btn-gold{background:linear-gradient(135deg,var(--gold),#f0c866);color:#fff;border:none;border-radius:50px;padding:10px 28px;font-weight:600}
 /* Hero */
 .hero-section{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0f5 0%,#ffe0ec 50%,#ffd6e0 100%)}
